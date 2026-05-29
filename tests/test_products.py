@@ -1,15 +1,9 @@
-from playwright.sync_api import sync_playwright
+def test_get_all_products(api_client):
 
+    response = api_client.get("/products")
 
-def test_get_all_products():
-    with sync_playwright() as p:
+    response_body = response.json()
 
-        request_context = p.request.new_context(
-            base_url="https://fakestoreapi.com"
-        )
-
-        response = request_context.get("/products")
-
-        print(response.json())
-
-        assert response.status == 200
+    assert response.status == 200
+    assert len(response_body) > 0
+    assert response_body[0]["title"] is not None
